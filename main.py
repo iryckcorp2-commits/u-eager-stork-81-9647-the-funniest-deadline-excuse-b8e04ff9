@@ -1,26 +1,26 @@
-"""u-eager-stork-81-9647-the-funniest-deadline-excuse-b8e04ff9: write the funniest
-deadline excuse to /output/entry.txt.
+"""Write the funniest deadline excuse to entry.txt.
 
-Pure Python 3.13, standard library only, no network. Deterministic: the
-same line is written on every run. The entry is one line of text, at most
-120 characters, giving the funniest excuse a human gives for missing a
-deadline. The line is 109 characters.
+The program takes the destination folder from MAKEFUN_OUTPUT_DIR
+(falling back to /output), makes sure it exists, and drops the
+one-line excuse in as entry.txt.
 """
+
 import os
 
-EXCUSE = (
-    "My toddler renamed all my files 'poop', so I spent the morning "
-    "in hostage negotiations with a three-year-old."
-)
+EXCUSE = "My toddler renamed all my files 'poop', so I spent the morning in hostage negotiations with a three-year-old."
+MAX_CHARS = 120
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(EXCUSE)
-    print("wrote %s (%d characters)" % (path, len(EXCUSE)))
+    if not 1 <= len(EXCUSE) <= MAX_CHARS:
+        raise ValueError(f"EXCUSE must be 1 to {MAX_CHARS} characters, got {len(EXCUSE)}")
+    dest_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(dest_dir, exist_ok=True)
+    dest_path = os.path.join(dest_dir, "entry.txt")
+    with open(dest_path, "w", encoding="utf-8") as handle:
+        handle.write(EXCUSE + "\n")
+    assert os.path.isfile(dest_path)
+    print(f"Wrote the excuse to {dest_path}")
 
 
 if __name__ == "__main__":
